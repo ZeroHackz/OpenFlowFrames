@@ -51,6 +51,29 @@ Copy the `dist` folder anywhere and double-click the exe.
 3. `rife-ncnn-vulkan` interpolates to `frames × factor`.
 4. `ffmpeg` encodes H.264 at the multiplied framerate, copying the original audio — or the frames are exported as PNGs.
 
+## ⌨️ Headless CLI
+
+The same engine runs without the GUI — from scripts, CI, or agents:
+
+```bat
+python cli.py --probe --input C:\clips\dance.mp4
+python cli.py --input C:\clips\dance.mp4 --factor 2 --model "RIFE 4.9" --output out.mp4
+python cli.py --input C:\clips\frames --fps 24 --factor 4 --out-mode png --output out_frames
+```
+
+## 🤖 DeepSeek Harness Plugin
+
+This repository is also a **DeepSeek Harness (dsh) plugin bundle** — install it into a dsh profile and an agent can interpolate video directly through two tools:
+
+*   `flowframes_probe` — inspect a video or frame directory (resolution, fps, frame count, audio).
+*   `flowframes_interpolate` — run RIFE interpolation headless (MP4 with audio, or PNG frames). Works on CPU or any GPU — AMD, Intel, or NVIDIA, no CUDA needed.
+
+```sh
+dsh plugin add github:ZeroHackz/OpenFlowFrames
+```
+
+Requirements on the machine running dsh: Python 3.10+ (or set `OPENFLOWFRAMES_PYTHON`). The bundled `packages/rife-ncnn` model files ship with the repo, so no model downloads are needed.
+
 ## Credits
 
 - [Flowframes](https://github.com/n00mkrad/flowframes) by n00mkrad — the original application this fork is based on

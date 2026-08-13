@@ -1,0 +1,25 @@
+{
+  "name": "@zerohackz/dsh-openflowframes",
+  "version": "0.1.0",
+  "description": "DeepSeek Harness plugin exposing OpenFlowFrames video frame interpolation (RIFE) as agent tools",
+  "type": "module",
+  "main": "index.js",
+  "files": [
+    "index.js",
+    "cordis.patch.yml"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    }
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "rife",
+    "frame-interpolation",
+    "video"
+  ],
+  "license": "MIT"
+}
