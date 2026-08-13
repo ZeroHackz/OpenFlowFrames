@@ -74,6 +74,13 @@ dsh plugin add github:ZeroHackz/OpenFlowFrames
 
 Requirements on the machine running dsh: Python 3.10+ (or set `OPENFLOWFRAMES_PYTHON`). The bundled `packages/rife-ncnn` model files ship with the repo, so no model downloads are needed.
 
+### Example prompts for the agent
+
+*   `Interpolate E:\clips\dance.mp4 to 60fps with RIFE 4.9 and save it as dance-60fps.mp4`
+*   `This folder of AI-generated frames is at 24fps — make a smooth 4x version, then export it as an MP4`
+*   `Probe every video in E:\clips and list their fps and frame counts`
+*   `Convert this 24fps clip to 120fps slow-motion footage and matte out the foreground afterwards` (pairs with the [GUI-SAM2Matting plugin](https://github.com/ZeroHackz/GUI-SAM2Matting))
+
 ## Credits
 
 - [Flowframes](https://github.com/n00mkrad/flowframes) by n00mkrad — the original application this fork is based on
