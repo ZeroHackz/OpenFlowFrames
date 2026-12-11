@@ -30,7 +30,9 @@ if %ERRORLEVEL% NEQ 0 (
 )
 
 echo Building executable...
-pyinstaller --noconfirm --workpath pybuild portable/OpenFlowFramesPortable.spec
+REM --clean forces a full rebuild. Without it PyInstaller reuses its cache and
+REM can leave a stale exe in dist while still reporting "Build complete".
+pyinstaller --noconfirm --clean --workpath pybuild portable/OpenFlowFramesPortable.spec
 if %ERRORLEVEL% NEQ 0 (
     echo Build failed.
     pause
