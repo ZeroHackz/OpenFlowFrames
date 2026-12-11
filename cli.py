@@ -16,6 +16,7 @@ import sys
 from pathlib import Path
 
 from core import engine
+from core.version import __version__
 
 
 def _probe_json(src: Path, fps: float) -> str:
@@ -48,6 +49,7 @@ def _pick_model(name: str | None):
 def main():
     ap = argparse.ArgumentParser(prog="openflowframes",
                                  description="Headless RIFE interpolation")
+    ap.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     ap.add_argument("--input", required=True,
                     help="Video file or directory of PNG/JPG/WebP frames")
     ap.add_argument("--output", default=None,

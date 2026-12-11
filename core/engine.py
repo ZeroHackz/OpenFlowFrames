@@ -126,8 +126,11 @@ def probe(path: Path) -> VideoInfo:
            "-of", "json", str(path)]
     out = subprocess.run(cmd, capture_output=True, text=True, creationflags=_CREATE_NO_WINDOW).stdout
     data = json.loads(out)
-    video = next(s for s in data["streams"] if s.get("codec_type") == "video")
-    has_audio = any(s.get("codec_type") == "audio" for s in data["streams"])
+    streams = data.get("streams") or []
+    video = next((s for s in streams if s.get("codec_type") == "video"), None)
+    if video is None:
+        raise ValueError(f"no video stream found in {path.name}")
+    has_audio = any(s.get("codec_type") == "audio" for s in streams)
     fps = Fraction(video["r_frame_rate"])
     frames = int(video.get("nb_frames") or video.get("nb_read_packets") or 0)
     return VideoInfo(path, int(video["width"]), int(video["height"]), fps, frames, has_audio)

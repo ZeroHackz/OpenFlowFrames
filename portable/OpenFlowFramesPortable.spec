@@ -7,7 +7,8 @@ a = Analysis(
     [os.path.join(SPECPATH, 'launch.py')],
     pathex=[root, os.path.join(root, 'venv', 'Lib', 'site-packages')],
     binaries=[],
-    datas=[(os.path.join(root, 'venv', 'Lib', 'site-packages', 'customtkinter'), 'customtkinter')],
+    datas=[(os.path.join(root, 'venv', 'Lib', 'site-packages', 'customtkinter'), 'customtkinter'),
+           (os.path.join(root, 'assets', 'icon.ico'), 'assets')],
     hiddenimports=['customtkinter'],
     hookspath=[],
     hooksconfig={},
@@ -37,4 +38,5 @@ exe = EXE(
     target_arch=None,
     codesign_identity=None,
     entitlements_file=None,
+    icon=os.path.join(root, 'assets', 'icon.ico'),
 )

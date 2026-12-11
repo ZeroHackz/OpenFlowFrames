@@ -4,17 +4,25 @@ This project is a fork of the original [Flowframes by n00mkrad](https://github.c
 
 This fork is a **lean, fully free and open** reimagining: a modern Python GUI around the latest RIFE models — no Patreon tiers, no paid builds, no legacy codebase.
 
+<p align="center">
+  <img src="assets/icon-preview.png" alt="OpenFlowFrames icon — a cel-shaded sink with a VHS tape under the running tap" width="190">
+</p>
+
 ### Screenshot
 
-*Main interface: pick a video or a folder of frames, choose a model and factor, interpolate.*
+*Main interface (dark by default): pick a video or a folder of frames, choose a model and factor, interpolate.*
 
 ![Main interface](screenshots/MainInterface.png)
+
+*Light mode — toggle with the moon button beside the version label. The choice is remembered.*
+
+![Light mode](screenshots/LightMode.png)
 
 ## ✨ Features
 
 *   **Latest RIFE Models:** RIFE 4.9 through 4.26 bundled in the repo — no external model server, fully self-contained.
 *   **Any GPU:** Runs on AMD, Intel, and NVIDIA via `rife-ncnn-vulkan` — no CUDA or PyTorch required.
-*   **Modern GUI:** A clean CustomTkinter dark-mode interface — no install needed beyond Python.
+*   **Modern GUI:** A clean, Apple-inspired interface — dark by default, with a light theme one click away. No install needed beyond Python.
 *   **Video or Frame-Folder Input:** Interpolate a video file, or a directory of PNG/JPG/WebP frames with a custom input framerate.
 *   **MP4 or PNG Output:** Encode to H.264 MP4 (audio preserved) or export the interpolated frames as a PNG sequence.
 *   **Robust Frame Handling:** Mixed resolutions and alpha/16-bit PNGs (common in AI-generated frames) are normalized automatically.
@@ -43,6 +51,24 @@ dist/
 ```
 
 Copy the `dist` folder anywhere and double-click the exe.
+
+**Remembered settings:**
+
+The app persists your last input file/folder, output folder, model, factor,
+output mode, input FPS, CRF and light/dark theme to `settings.json`, and
+restores them on the next launch. It is written next to the `.exe` in the
+portable build (the same convention as BunkrDownloader), or to the repository
+root when running from a checkout. Delete the file to reset everything to
+defaults.
+
+**Portable release (versioned zip + GitHub release):**
+
+Run `release.bat` to build and package `dist/` into a versioned zip
+(`OpenFlowFrames-portable-vX.Y.Z.zip`), driven by `core/version.py`. To also tag
+and publish it to GitHub (the same manual tag + `gh release create` flow the
+sibling BunkrDownloader repo uses), run `release.bat --tag`.
+
+The app icon (`assets/icon.ico`) is regenerated from `tools/make_icon.py`.
 
 ## How It Works
 

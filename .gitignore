@@ -7,6 +7,15 @@ venv/
 pybuild/
 dist/
 
+# Release artifacts
+OpenFlowFrames-portable-*.zip
+
+# Scratch renders from the icon pipeline (keep assets/source-art.png + icon.ico)
+assets/renders/
+
+# Persisted GUI state (user-local)
+settings.json
+
 # Local planning notes & AI agent files
 plan.md
 .claude/
