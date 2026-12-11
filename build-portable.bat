@@ -41,6 +41,9 @@ echo.
 echo Copying runtime packages (ffmpeg + rife-ncnn-vulkan) next to the exe...
 xcopy /E /I /Y /Q "packages\av" "dist\packages\av" >nul
 xcopy /E /I /Y /Q "packages\rife-ncnn" "dist\packages\rife-ncnn" >nul
+REM Third-party notices must ship with the bundled ffmpeg / rife-ncnn binaries.
+xcopy /E /I /Y /Q "packages\licenses" "dist\packages\licenses" >nul
+copy /Y "LICENSE" "dist\LICENSE.txt" >nul
 if %ERRORLEVEL% NEQ 0 (
     echo Failed to copy runtime packages.
     pause
