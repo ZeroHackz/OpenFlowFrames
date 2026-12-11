@@ -161,7 +161,7 @@ class App(ctk.CTk):
         _secondary_button(src, "Frames…", self.browse_dir, width=100).grid(
             row=1, column=2, padx=(0, CARD_PAD))
 
-        self.out_entry = _entry(src, "Output folder (optional — defaults next to the input)")
+        self.out_entry = _entry(src, "Output folder (optional, defaults next to the input)")
         self.out_entry.grid(row=2, column=0, sticky="ew",
                             padx=(CARD_PAD, theme.XS), pady=(theme.XS, 0))
         _secondary_button(src, "Output folder…", self.browse_out_dir, width=194).grid(
@@ -282,7 +282,7 @@ class App(ctk.CTk):
 
         self.protocol("WM_DELETE_WINDOW", self._on_close)
         self._restore(saved)
-        self.log("Ready — choose a video or a folder of frames to begin.")
+        self.log("Ready. Choose a video or a folder of frames to begin.")
 
         self._poll_id = self.after(100, self._poll_events)
 
@@ -373,7 +373,7 @@ class App(ctk.CTk):
         kind = "frames" if v.is_frames else "video"
         mixed = "  (frames will be normalized to 8-bit RGB)" if v.needs_norm else ""
         self.info_label.configure(
-            text=f"{v.path.name} ({kind})  —  {v.width}x{v.height}, {v.frame_count} frames @ "
+            text=f"{v.path.name} ({kind})  ·  {v.width}x{v.height}, {v.frame_count} frames @ "
                  f"{v.fps_float:.3f} fps  →  {out_fps:.3f} fps{mixed}",
             text_color=theme.INK_MUTED_48)
 

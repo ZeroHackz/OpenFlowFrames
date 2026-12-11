@@ -1,7 +1,7 @@
 """Headless CLI for OpenFlowFrames.
 
 Drives the same core engine as the GUI, so interpolation can run without a
-display — from scripts, CI, or agent plugins (e.g. the DeepSeek Harness
+display: from scripts, CI, or agent plugins (e.g. the DeepSeek Harness
 `dsh-openflowframes` bundle).
 
 Usage:
