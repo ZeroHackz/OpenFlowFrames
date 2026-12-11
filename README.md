@@ -55,11 +55,11 @@ Copy the `dist` folder anywhere and double-click the exe.
 **Remembered settings:**
 
 The app persists your last input file/folder, output folder, model, factor,
-output mode, input FPS, CRF and light/dark theme to `settings.json`, and
-restores them on the next launch. It is written next to the `.exe` in the
-portable build (the same convention as BunkrDownloader), or to the repository
-root when running from a checkout. Delete the file to reset everything to
-defaults.
+output mode, input FPS, CRF and light/dark theme to
+`openflowframe_gui_settings.json`, and restores them on the next launch. It is
+written next to the `.exe` in the portable build (the same convention as
+BunkrDownloader), or to the repository root when running from a checkout. Delete
+the file to reset everything to defaults.
 
 **Portable release (versioned zip + GitHub release):**
 

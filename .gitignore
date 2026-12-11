@@ -14,6 +14,7 @@ OpenFlowFrames-portable-*.zip
 assets/renders/
 
 # Persisted GUI state (user-local)
+openflowframe_gui_settings.json
 settings.json
 
 # Local planning notes & AI agent files

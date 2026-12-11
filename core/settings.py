@@ -1,12 +1,15 @@
 """Persisted GUI state, so the app reopens with the last inputs still filled in.
 
 A small JSON file holds the last used input path, output folder, model, factor,
-output mode, input FPS and CRF. Values are validated on load, so a hand-edited
-or stale file can never inject a bad value into the UI.
+output mode, input FPS, CRF and theme. Values are validated on load, so a
+hand-edited or stale file can never inject a bad value into the UI.
 
 Location:
   * frozen (portable build) -> next to the exe, if that folder is writable
   * otherwise               -> the repository root
+
+Older builds wrote to `settings.json`; a file of that name is adopted once and
+re-saved under the current name, so upgrading does not silently lose settings.
 
 Writes are atomic (temp file + replace) so a crash mid-save cannot truncate the
 file and lose the settings.
@@ -18,7 +21,10 @@ import sys
 import tempfile
 from pathlib import Path
 
-FILENAME = "settings.json"
+FILENAME = "openflowframe_gui_settings.json"
+
+# An earlier release used this generic name; adopt it if it looks like ours.
+LEGACY_FILENAMES = ("settings.json",)
 
 DEFAULTS = {
     "input": "",
@@ -94,15 +100,47 @@ def _clean(raw: dict) -> dict:
     return out
 
 
-def load() -> dict:
-    """Read settings, tolerating a missing/corrupt file."""
-    path = settings_path()
+def _read(path: Path) -> dict | None:
+    """Parse a JSON object from path, or None if it is absent/not usable."""
     try:
         with open(path, "r", encoding="utf-8") as fh:
             data = json.load(fh)
     except (OSError, ValueError):
-        return dict(DEFAULTS)
-    if not isinstance(data, dict):
+        return None
+    return data if isinstance(data, dict) else None
+
+
+def _looks_like_ours(data: dict) -> bool:
+    """Guard the legacy filename: do not adopt some unrelated settings.json.
+
+    A generic name can belong to another app that happened to be installed in
+    the same folder, so require at least one key we actually write.
+    """
+    return any(key in data for key in DEFAULTS)
+
+
+def load() -> dict:
+    """Read settings, tolerating a missing/corrupt file.
+
+    Falls back to the old `settings.json` name once, then rewrites it under the
+    current name so the migration happens only on the first run after upgrade.
+    """
+    path = settings_path()
+    data = _read(path)
+
+    if data is None:
+        for legacy_name in LEGACY_FILENAMES:
+            legacy = path.with_name(legacy_name)
+            if legacy == path:
+                continue
+            old = _read(legacy)
+            if old is None or not _looks_like_ours(old):
+                continue
+            cleaned = _clean(old)
+            save(cleaned)          # re-save under the current name
+            return cleaned
+
+    if data is None:
         return dict(DEFAULTS)
     return _clean(data)
 
